@@ -1,0 +1,21 @@
+// registration page
+
+include mixins/mixins
+
+doctype html
+html
+    +pagehead('Register')
+    +navbar
+    p Already have an account?
+        br
+        a(href='/login') Log in here
+
+    form(method='POST' action='/signup' class='form-container')
+        h2 Register a New Account
+        label(for='username') Username:
+        input(type='text' id='username' name='username' required)
+        label(for='password') Password:
+        input(type='password' id='password' name='password' required)
+        label(for='email') Email:
+        input(type='email' id='email' name='email' required)
+        button(type='submit') Register

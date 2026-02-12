@@ -1,0 +1,19 @@
+// logged-in user profile page
+
+include mixins/mixins
+
+doctype html
+html
+    +pagehead(username)
+    +navbar(true)
+    h1= username
+
+    if isAdmin
+        h4#account-level You have administrative privileges
+        +newpostlink
+    else
+        h4#account-level You are a regular user
+
+    if posts && isAdmin
+        h3#my-posts Your Posts
+        +showposts(posts, isAdmin)

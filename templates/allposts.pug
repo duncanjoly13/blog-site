@@ -1,0 +1,14 @@
+// all posts page
+
+include mixins/mixins
+
+doctype html
+html
+
+    +pagehead('All Posts')
+    +navbar(username)
+
+    h1 Browsing All Posts
+
+    +stuff(isAdmin)
+    +showposts(posts, isAdmin, pagination)

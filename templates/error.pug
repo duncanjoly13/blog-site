@@ -1,0 +1,20 @@
+// error page
+
+include mixins/mixins
+
+doctype html
+html
+    if error500
+        - let err_code = 500
+        - let error_message = error500.error_message
+    - let title = 'Error ' + err_code
+    +pagehead(title)
+    if username
+        +navbar(true)
+    else
+        +navbar
+
+    body
+        h1.text-danger Error #{err_code}
+        p.lead #{error_message}
+        a(href='/home') Return to Home

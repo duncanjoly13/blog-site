@@ -1,0 +1,21 @@
+// create post page
+
+include mixins/mixins
+
+doctype html
+html
+    +pagehead('Create Post')
+    if username
+        +navbar(true)
+    else
+        +navbar
+    h1 Create a New Post
+    form(method='POST' action='/createpost')
+        label(for='title') Title:
+        input(type='text' id='title' name='title' maxlength=255 required)
+        br
+        label(for='content') Content:
+        textarea(id='content' name='content' maxlength=16000 required)
+        // ^ prevent very large posts
+        br
+        button(type='submit') Publish Post

@@ -1,0 +1,20 @@
+// create post page
+
+include mixins/mixins
+
+doctype html
+html
+    +pagehead('Create Post')
+    if username
+        +navbar(true)
+    else
+        +navbar
+    h1 Create a New Post
+    form(method='POST' action='/modifypost/' + post.post_id)
+        label(for='title') Title:
+        input(type='text' id='title' name='title' value=post.title required)
+        br
+        label(for='content') Content:
+        textarea(id='content' name='content' content=post.content required)
+        br
+        button(type='submit') Publish Post

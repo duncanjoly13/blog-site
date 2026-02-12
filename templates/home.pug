@@ -1,0 +1,20 @@
+// home page
+
+include mixins/mixins
+
+doctype html
+html
+    +pagehead('Home')
+
+    body
+        if username
+            +navbar(true)
+            h1 Welcome to the Home Page, #{''}
+                span#username #{username}
+                | !
+        else
+            +navbar
+            h1 Welcome to the Home Page!
+
+        +stuff(isAdmin)
+        +showposts(posts, isAdmin)

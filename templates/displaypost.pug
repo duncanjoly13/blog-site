@@ -1,0 +1,74 @@
+// display post page
+
+include mixins/mixins
+
+doctype html
+html
+    +pagehead(post.title)
+    body
+        if username
+            +navbar(true)
+        else
+            +navbar
+
+        div#posts-container-wide
+            // normal view mode
+            div#post-view-mode
+                .post
+                    h1#post-title= post.title
+                    p.byline
+                        | Posted by #{''}
+                        a(href=`/user/${post.author}`)=post.author
+                        | #{''} at #{post.created_at.toLocaleString()}
+                    p#post-content #{post.content}
+                    if canModify
+                        div.actions
+                            form(method='POST' action=`/deletepost/${post.post_id}`)
+                                button(type='submit' title='Delete Post')
+                                    i.fas.fa-trash-alt
+                            button#post-edit-btn(type='button' title='Edit Post')
+                                i.fas.fa-edit
+
+            // edit mode
+            form#post-edit-mode(style='display:none' action=`/modifypost/${post.post_id}`)
+                input#edit-title(name='title' value=post.title required)
+                textarea#edit-content(name='content' required)= post.content
+                div.actions
+                    button(type='submit' title='Save Changes')
+                        i.fas.fa-save
+                    button#post-cancel-btn(type='button') Cancel
+
+        if username
+            // comment form
+            form#comment-form(method='POST' action=`/createcomment/${post.post_id}`)
+                textarea(name='content' rows='4' cols='50' placeholder='Add a comment...' required)
+                br
+                button(type='submit') Submit Comment
+
+        div#comment-list
+            if comments
+                each comment in comments
+                    div.comment-wrapper
+                        div.comment.comment-view-mode
+                            strong Comment by #{comment.username} at #{comment.created_at.toLocaleString()}
+                            p.comment-text= comment.content
+
+                            if canModify || comment.isOwner
+                                div.actions
+                                    form(method='POST' action=`/deletecomment/${comment.comment_id}`)
+                                        button(type='submit' title='Delete Comment')
+                                            i.fas.fa-trash-alt
+                                    button.comment-edit-btn(type='button' title='Edit Comment')
+                                            i.fas.fa-edit
+
+                        // edit mode
+                        form.comment-edit-mode(style='display:none' action=`/modifycomment/${comment.comment_id}`)
+                            textarea.edit-comment-content(name='content' required)= comment.content
+                            div.actions
+                                button(type='submit' title='Save Comment Changes')
+                                    i.fas.fa-save
+                                button.comment-cancel-btn(type='button') Cancel
+
+        script(src='/js/comment.js')
+        script(src='/js/editpost.js')
+        script(src='/js/editcomment.js')

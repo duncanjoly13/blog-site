@@ -1,0 +1,12 @@
+// other user profile page
+
+include mixins/mixins
+
+doctype html
+html
+    +pagehead(user.username)
+    +navbar
+
+    if posts
+        h1= user.username + "'s Posts"
+        +showposts(posts, false)

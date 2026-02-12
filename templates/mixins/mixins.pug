@@ -1,0 +1,67 @@
+// includes meta tags, stylesheets, and title for the head section of the HTML document
+mixin pagehead(title)
+    head
+        meta(charset='UTF-8')
+        title= title
+        link(rel='stylesheet' href='/css/main.css')
+        link(rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css')
+        block
+
+// includes nav bar
+mixin navbar_back(logged_in)
+    nav
+        if logged_in
+            form(method='POST' action='/logout' style='display:inline')
+                button(type='submit') Logout
+        else
+            a(href='/login') Login
+            a(href='/signup') Register
+        a(href='/me') My Profile
+        a(href='/posts') All Posts
+        a(href='/') Home Page
+
+// wrapper mixin for navbar
+mixin navbar(logged_in)
+    if logged_in
+        +navbar_back(true)
+    else
+        +navbar_back
+
+// new post link
+mixin newpostlink
+    div
+        p
+            a(href='/createpost') New Post
+
+// all posts
+mixin showposts(posts, isAdmin, pagination)
+    if posts && posts.length === 0 || !posts
+        p#no-posts No posts available.
+    else
+        div#posts-container
+            each post in posts
+                .post
+                    h2
+                        a(href=`/posts/${post.post_id}`) #{post.title}
+                    p.byline Posted by #{post.author} at #{post.created_at.toLocaleString()}
+                    p#short-post-content= post.content
+            if pagination && pagination.totalPages > 1
+                div.pagination
+                    // previous
+                    if pagination.currentPage > 1
+                        a.page-btn(href=`?page=${pagination.currentPage - 1}`) &laquo; Previous
+                    else
+                        span.page-btn.disabled &laquo; Previous
+
+                    // indicator
+                    span.page-info Page #{pagination.currentPage} of #{pagination.totalPages}
+
+                    // next
+                    if pagination.currentPage < pagination.totalPages
+                        a.page-btn(href=`?page=${pagination.currentPage + 1}`) Next &raquo;
+                    else
+                        span.page-btn.disabled Next &raquo;
+
+mixin stuff(isAdmin)
+    if isAdmin
+        +newpostlink

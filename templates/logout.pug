@@ -1,0 +1,14 @@
+// logout page
+
+include mixins/mixins
+
+doctype html
+html
+    +pagehead('Logout Successful')
+        meta(http-equiv='refresh', content='5; URL=/home')
+    +navbar
+    .logout-message
+        h2 You have been logged out.
+        p You will be redirected to the home page in 5 seconds.
+        p If you are not redirected, #{''}
+            a(href='/home') click here to go to the home page.
