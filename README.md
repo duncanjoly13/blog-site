@@ -43,36 +43,34 @@ The site is hosted at `http://localhost:4131`
 * `templates/`: Pug templates
 
 ## Features Implemented
-* C-grade
-  * Collection of blog posts with:
-    * Title
-    * Content (whitespace/newlines preserved)
-    * Author
-    * Creation Date
-    * Modification Date
-    * Unique ID and page
-  * Home page displaying recent post previews with links
-  * Post CRUD operations
-* B-grade
-  * Comments with:
-    * Content
-    * Author
-    * Creation Date
-    * Modification Date
-    * Unique ID
-  * Comment section on post pages
-  * Comment submission area on post pages (for logged-in users)
-    * `fetch` used for live comment submission without page reload
-  * All Posts page with pagination (10 posts per page)
-* A-grade
-  * Account system with:
-    * User registration
-    * User login/logout (non-admin by default)
-    * Password hashing with `bcrypt`
-    * Session management with cookies
-  * User profiles displaying their posts
-  * Escalation to admin status via `/becomeadmin` route
-  * Actions based on account type
+* Collection of blog posts with:
+  * Title
+  * Content (whitespace/newlines preserved)
+  * Author
+  * Creation Date
+  * Modification Date
+  * Unique ID and page
+* Home page displaying recent post previews with links
+* Post CRUD operations
+* Comments with:
+  * Content
+  * Author
+  * Creation Date
+  * Modification Date
+  * Unique ID
+* Comment section on post pages
+* Comment submission area on post pages (for logged-in users)
+  * `fetch` used for live comment submission without page reload
+* All Posts page with pagination (10 posts per page)
+* Account system with:
+  * User registration
+  * User login/logout (non-admin by default)
+  * Password hashing with `bcrypt`
+  * Session management with cookies
+
+* User profiles displaying their posts
+* Escalation to admin status via `/becomeadmin` route
+* Actions based on account type
 
 ## User Permissions
   | User Type | Can View All Posts | Can Create Comments | Can Create Posts | Can Edit and Delete Own Posts and Comments | Can Edit and Delete All Posts and Comments |
@@ -85,5 +83,4 @@ The site is hosted at `http://localhost:4131`
 * Comments are only shown on individual post pages
 * Post actions are only shown on individual post pages
 * SQL injection protection via parameterized queries
-* There are a few database functions I wrote but didn't end up using
 * Post titles and comments do not respect whitespace
